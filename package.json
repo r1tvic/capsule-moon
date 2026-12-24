@@ -1,0 +1,33 @@
+{
+  "name": "capsule-moon",
+  "private": true,
+  "version": "1.0.0",
+  "description": "An original anime capsule game on a rooftop night market",
+  "license": "MIT",
+  "engines": { "node": ">=20.19" },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@fontsource/zen-maru-gothic": "^5.3.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
