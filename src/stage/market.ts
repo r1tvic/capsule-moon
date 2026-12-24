@@ -246,8 +246,8 @@ export function makeMarket(): Market {
 
   // roof edge, water tank, vents
   const stone = '#4a3a52';
-  solid.box(19, 0.8, 0.4, 0, 0.4, -10.6, stone).box(0.4, 0.8, 34, -9.4, 0.4, 5.5, stone).box(0.4, 0.8, 34, 9.4, 0.4, 5.5, stone);
-  solid.box(19.2, 0.12, 0.6, 0, 0.85, -10.6, '#6d5672').box(0.6, 0.12, 34, -9.4, 0.85, 5.5, '#6d5672').box(0.6, 0.12, 34, 9.4, 0.85, 5.5, '#6d5672');
+  solid.box(19, 0.8, 0.4, 0, 0.4, -10.6, stone).box(19.2, 0.12, 0.6, 0, 0.85, -10.6, '#6d5672');
+  for (const sx of [-1, 1]) for (const [z0, z1] of [[-10.8, 14.8], [18.4, 22.5]]) solid.box(0.4, 0.8, z1 - z0, sx * 9.4, 0.4, (z0 + z1) / 2, stone).box(0.6, 0.12, z1 - z0, sx * 9.4, 0.85, (z0 + z1) / 2, '#6d5672');
   for (const [x, z] of [[-7.6, -8.4], [7.4, -8.6]] as const) {
     for (const [a, c] of [[-0.8, -0.8], [0.8, -0.8], [-0.8, 0.8], [0.8, 0.8]]) solid.cyl(0.07, 0.07, 2.6, x + a, 1.3, z + c, '#3a2c40');
     solid.cyl(1.25, 1.25, 2.3, x, 3.7, z, x < 0 ? '#8a5a66' : '#6a6688', undefined, 20).cyl(0.1, 1.4, 0.7, x, 5.2, z, '#5a4256', undefined, 20);

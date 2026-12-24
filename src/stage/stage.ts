@@ -75,6 +75,7 @@ export class Stage {
   fireworks = false;
   private fwAt = 1.5;
   hidden = false;
+  walk: { update(raw: number): void } | null = null;
   gradeTarget = { dark: 0, blur: 0, flash: 0, sat: 1.08 };
 
   constructor(canvas: HTMLCanvasElement) {
@@ -238,6 +239,8 @@ export class Stage {
     this.time += dt;
     const t = this.time;
     for (const f of [...this.anims]) if (f(dt)) this.anims.delete(f);
+    if (this.walk) this.walk.update(raw);
+    else {
     // camera
     this.k = Math.min(1, this.k + raw / this.dur);
     const e = this.ez(this.k);
@@ -255,16 +258,18 @@ export class Stage {
     this.cam.fov = this.a.fov + (this.b.fov - this.a.fov) * e;
     this.cam.updateProjectionMatrix();
     this.cam.updateMatrixWorld();
+    }
     this.sky.update(t, this.cam);
     this.city.mat.uniforms.uT.value = t;
     if (this.market.group.visible) this.market.update(t, dt);
     this.battle.update(t, dt);
     this.summon.update(t, dt);
     this.fx.update(dt, t, this.H * this.dpr * 1.1);
-    (this.motes.material as THREE.ShaderMaterial).uniforms.uT.value = t;
+    (this.motes.material as THREE.ShaderMaterial).uniforms.uT.value = t; if (this.walk) this.motes.position.set(this.cam.position.x, this.cam.position.y - 3, this.cam.position.z); else this.motes.position.set(0, 0, 0);
     (this.motes.material as THREE.ShaderMaterial).uniforms.uS.value = this.H * this.dpr;
     if (this.fireworks && this.motion) { this.fwAt -= raw; if (this.fwAt < 0) { this.boom(undefined, undefined, undefined, undefined, true); this.fwAt = 1.4 + Math.random() * 3.4; } }
     // portraits
+    if (this.walk && !this.slots.length) { /* no portraits outside */ }
     for (const s of [...this.slots]) {
       s.a = THREE.MathUtils.clamp(s.a + (s.on ? raw * 3.4 : -raw * 5), 0, 1);
       s.x += (s.tx - s.x) * Math.min(1, raw * 7);

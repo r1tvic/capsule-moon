@@ -2,7 +2,7 @@
   "name": "capsule-moon",
   "private": true,
   "version": "1.0.0",
-  "description": "An original anime capsule game on a rooftop night market",
+  "description": "An original anime action RPG on a rooftop night market",
   "license": "MIT",
   "engines": { "node": ">=20.19" },
   "type": "module",

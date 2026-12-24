@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { stage } from '../stage/stage';
 import { K } from '../game/keepers';
-import { badge, loginPay, nextStage, PITY5, useGame } from '../game/store';
+import { badge, loginPay, nextStage, useGame } from '../game/store';
 import { FOES } from '../game/world';
 import { SCENES } from '../game/story';
 import { music, sound, wake } from '../audio/engine';
 import type { Mood } from '../art/compose';
-import { useUi } from './state';
+import { goOut, useUi } from './state';
 import { Face, FoeFace, Icon, Money, Purse, Btn, Sheet } from './bits';
 
 export const Logo = () => (
@@ -47,7 +47,7 @@ export function Home() {
     tm.current = window.setTimeout(() => { if (rig) rig.talking = false; tm.current = window.setTimeout(() => { setSay(null); rig?.setMood('calm'); }, 2600); }, 700 + t.length * 32);
   };
   useEffect(() => {
-    const s = stage();
+    const s = stage(); useUi.setState({ base: 'home' });
     s.sky.mood('night'); s.shot('home', 1.4); s.gradeTarget.dark = 0; s.gradeTarget.blur = 0; music('market');
     const d = g.rollDay();
     if (d) setDay(d);
@@ -67,6 +67,7 @@ export function Home() {
     if (more && useGame.getState().keepers[lead].bond > up) { sound.level(); ui.toast(`${K[lead].name} trusts you a little more`); }
   };
   const n = badge(g);
+  const lit = g.walk.lit.length;
   const nav = useMemo(() => [['Keepers', 'people', '#5ba8ff', 'keepers'], ['Charms', 'toy', '#4cc38a', 'charms'], ['Notice board', 'board', '#ff9d3c', 'board'], ['Swap shop', 'shop', '#8b6cff', 'shop']] as const, []);
   return (
     <div className="home">
@@ -74,17 +75,21 @@ export function Home() {
       {lead && <button className="touch" aria-label={`Talk to ${K[lead].name}`} onClick={tap} />}
       {lead && <div className={`bubble${say ? ' on' : ''}`} style={{ '--c': K[lead].color } as React.CSSProperties}><b>{K[lead].name}</b><p>{say ?? ''}</p></div>}
       <div className="desk">
+        <button className="ticket out" onClick={() => { sound.open(); void goOut(); }}>
+          <span className="pics">{(g.team.filter(Boolean) as string[]).slice(0, 3).map((id) => <Face key={id} id={id} size={76} mood="happy" />)}</span>
+          <small>{lit === 0 ? 'The roofs next door have gone dark' : lit < 7 ? `${lit} of 7 roofs relit` : 'Every roof is lit'}</small><b>Go outside</b><p>Run the rooftops and fight the Hush yourself.</p>
+        </button>
         {next ? (
           <button className="ticket shift" onClick={() => { sound.open(); ui.go({ s: 'map' }); }}>
-            <span className="pics">{[...new Set(next.waves[next.waves.length - 1])].slice(0, 2).reverse().map((f) => <FoeFace key={f} art={FOES[f].art} size={96} />)}</span>
-            <small>Tonight's shift, {next.ch}-{next.n}</small><b>{next.name}</b><p>{next.blurb}</p>
+            <span className="pics"><FoeFace art={FOES[next.waves[next.waves.length - 1][0]].art} size={64} /></span>
+            <small>Story shift {next.ch}-{next.n}</small><b>{next.name}</b>
           </button>
         ) : (
-          <button className="ticket shift" onClick={() => { sound.open(); ui.go({ s: 'map' }); }}><small>Every shift is done</small><b>The queue is still out the door</b><p>Serve customer {g.floor} in the endless queue.</p></button>
+          <button className="ticket shift" onClick={() => { sound.open(); ui.go({ s: 'map' }); }}><small>Every shift is done</small><b>Endless queue, customer {g.floor}</b></button>
         )}
         <button className="ticket crank" onClick={() => { sound.open(); ui.go({ s: 'summon' }); }}>
-          <span className="pics"><Face id={g.focus} size={92} mood="happy" /></span>
-          <small>{PITY5 - g.pity5} turns or fewer to a five-star</small><b>Turn the crank</b><p>{g.moons >= 1000 ? 'You have enough for ten.' : `${1000 - g.moons} more moonlets for ten.`}</p>
+          <span className="pics"><Face id={g.focus} size={64} mood="happy" /></span>
+          <small>{g.moons >= 1000 ? 'Enough for ten turns' : `${1000 - g.moons} to go for ten`}</small><b>Turn the crank</b>
         </button>
       </div>
       <nav className="caps">{nav.map(([l, i, c, s]) => <button key={s} onClick={() => { sound.tap(); ui.go({ s } as never); }}><span className="capsule" style={{ '--c': c } as React.CSSProperties}><Icon n={i} size={26} /></span>{l}{s === 'board' && n > 0 && <em>{n}</em>}</button>)}</nav>

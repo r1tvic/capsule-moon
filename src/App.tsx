@@ -10,6 +10,8 @@ import { Prep, StageMap } from './ui/Stages';
 import { Story } from './ui/Story';
 import { Board, Settings, Shop } from './ui/Misc';
 import { Fight } from './ui/Fight';
+import { WalkScreen } from './ui/Walk';
+import { useWalk, walk } from './action/walk';
 import { Toasts } from './ui/bits';
 
 export default function App() {
@@ -34,7 +36,7 @@ export default function App() {
         addEventListener('pointerdown', wake);
         off = () => { removeEventListener('resize', re); document.removeEventListener('visibilitychange', vis); };
         if (!new URLSearchParams(location.search).has('still')) s.start();
-        (window as unknown as { cm: unknown }).cm = { stage: s, game: useGame, ui: useUi };
+        (window as unknown as { cm: unknown }).cm = { stage: s, game: useGame, ui: useUi, walk: () => walk(s), hud: useWalk };
         setOk('yes');
       } catch (e) { console.error(e); setOk('no'); }
     })();
@@ -59,6 +61,7 @@ export default function App() {
       case 'shop': return <Shop />;
       case 'charms': return <Charms />;
       case 'settings': return <Settings />;
+      case 'walk': return <WalkScreen />;
     }
   };
   return (

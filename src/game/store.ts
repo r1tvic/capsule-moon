@@ -20,12 +20,13 @@ interface Save {
   seen: Record<string, boolean>; day: string; streak: number; daily: Record<string, number>; claimed: Record<string, boolean>; goals: Record<string, boolean>;
   totals: { battles: number; perfect: number; mixes: number; cracks: number; ults: number };
   history: { id: string; r: Rarity; k: 'keeper' | 'charm' }[];
-  opt: { music: number; sfx: number; quality: 'auto' | 'high' | 'low'; motion: boolean; speed: number; auto: boolean; ring: boolean };
+  walk: { lit: string[]; jars: string[]; last: string; downed: number };
+  opt: { music: number; sfx: number; quality: 'auto' | 'high' | 'low'; motion: boolean; speed: number; auto: boolean; ring: boolean; look: number; invert: boolean };
 }
 const fresh = (): Save => ({
   v: 1, name: 'Caretaker', coins: 1500, moons: 3000, syrup: 10, pearls: 0, keepers: {}, charms: {}, team: [null, null, null, null], lead: 'hina', cleared: {}, floor: 1, pity5: 0, pity4: 0, pulls: 0, focus: 'kohaku',
-  seen: {}, day: '', streak: 0, daily: {}, claimed: {}, goals: {}, totals: { battles: 0, perfect: 0, mixes: 0, cracks: 0, ults: 0 }, history: [],
-  opt: { music: 0.55, sfx: 0.8, quality: 'auto', motion: true, speed: 1, auto: false, ring: true },
+  seen: {}, day: '', streak: 0, daily: {}, claimed: {}, goals: {}, totals: { battles: 0, perfect: 0, mixes: 0, cracks: 0, ults: 0 }, history: [], walk: { lit: [], jars: [], last: 'market', downed: 0 },
+  opt: { music: 0.55, sfx: 0.8, quality: 'auto', motion: true, speed: 1, auto: false, ring: true, look: 1, invert: false },
 });
 const KEY = 'capsule-moon-save';
 function read(): Save {
@@ -34,7 +35,7 @@ function read(): Save {
     const raw = localStorage.getItem(KEY);
     if (!raw) return f;
     const s = JSON.parse(raw) as Save;
-    return { ...f, ...s, opt: { ...f.opt, ...s.opt }, totals: { ...f.totals, ...s.totals } };
+    return { ...f, ...s, opt: { ...f.opt, ...s.opt }, totals: { ...f.totals, ...s.totals }, walk: { ...f.walk, ...s.walk } };
   } catch { return f; }
 }
 
@@ -60,6 +61,11 @@ export const GOALS: { id: string; name: string; done: (s: Save) => boolean; pay:
   { id: 'g8', name: 'Read a second bond episode', done: (s) => Object.values(s.keepers).some((k) => k.read >= 2), pay: { moons: 400 } },
   { id: 'g9', name: 'Raise a keeper to level 40', done: (s) => Object.values(s.keepers).some((k) => k.lvl >= 40), pay: { moons: 800 } },
   { id: 'g10', name: 'Finish chapter two', done: (s) => !!s.cleared['2-6'], pay: { moons: 1500 } },
+  { id: 'w1', name: 'Relight your first roof', done: (s) => s.walk.lit.length >= 1, pay: { moons: 300, syrup: 20 } },
+  { id: 'w2', name: 'Find 10 lost sounds', done: (s) => s.walk.jars.length >= 10, pay: { moons: 400 } },
+  { id: 'w3', name: 'Relight all five roofs', done: (s) => ['laundry', 'arcade', 'green', 'water', 'bell'].every((r) => s.walk.lit.includes(r)), pay: { moons: 800, syrup: 60 } },
+  { id: 'w4', name: 'Find every lost sound', done: (s) => s.walk.jars.length >= 24, pay: { moons: 1200 } },
+  { id: 'w5', name: 'Bring the noise back to the harbour', done: (s) => s.walk.lit.includes('harbour'), pay: { moons: 2000 } },
   { id: 'g11', name: 'Meet every keeper', done: (s) => Object.keys(s.keepers).length >= KEEPERS.length, pay: { moons: 2000 } },
 ];
 const LOGIN = [300, 200, 200, 300, 200, 200, 1000];

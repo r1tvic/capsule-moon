@@ -24,7 +24,7 @@ export function Summon() {
   const first = g.pulls === 0;
   return (
     <div className="summon">
-      <Top title="The machine" back={() => ui.go({ s: 'home' })} ks={['moons', 'pearls']} />
+      <Top title="The machine" back={ui.back} ks={['moons', 'pearls']} />
       <div className="leaflet" style={{ '--c': f.color, '--c2': f.color2 } as React.CSSProperties}>
         <h2>{f.name}</h2>
         <p className="line"><Stars n={5} size={18} /><Flav f={f.flavour} /> {FLAVOURS[f.flavour].name} {f.role.toLowerCase()}</p>

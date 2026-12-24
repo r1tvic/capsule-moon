@@ -86,6 +86,33 @@ export const SCENES: Record<string, Scene> = {
       { t: '"Mind the last step."', reply: [{ t: 'Nobody does. The laugh goes all the way down to the street.' }] },
     ] },
   ] },
+  r1: { id: 'r1', title: 'The reading room', sky: 'red', lines: [
+    { t: 'The bridge ends at a reading room. Every shelf goes up past where the lamps can reach, and every shelf is full of jars.' },
+    { who: 'hina', m: 'shock', t: 'KETTLE, FLAT 9. Skipping rope, summer. Somebody saying "I\'m home". There must be thousands.' },
+    { who: 'toma', m: 'sad', t: 'So this is where it all goes.' },
+    { t: 'At the front desk something very tall turns a page. It wears half-moon spectacles, and it has been expecting you, and it would like you to use your indoor voices.' },
+    { name: 'You', t: 'These aren\'t yours to lend.', pick: [
+      { t: 'Ring the little bell on the desk', reply: [{ t: 'Ding. It is the rudest sound anyone has made in here for years. The book slams shut.' }] },
+      { t: 'Ask for your own voice back', reply: [{ t: 'It looks you up. It finds the card. Then, slowly, it tears the card in half.' }] },
+    ] },
+  ] },
+  r1b: { id: 'r1b', title: 'Overdue', sky: 'night', lines: [
+    { t: 'One by one the lids lift. A thousand kettles, nine hundred doorbells, one enormous sneeze.' },
+    { who: 'hina', m: 'joy', t: 'It sounds like EVERYBODY!' },
+    { who: 'toma', m: 'happy', t: 'That\'s my street. That\'s my actual street, that is.' },
+    { t: 'On the desk lies the lending book. Only one name has ever borrowed anything: a single line, in water, all the way down the last page.' },
+    { name: 'You', t: 'It says "harbour".' },
+    { t: 'Behind the market, at the top of the pier, a gate that has been shut all your life swings open by itself.' },
+  ] },
+  r2: { id: 'r2', title: 'The last lantern', sky: 'dusk', lines: [
+    { t: 'The last lantern catches. The light runs back up the pier, over the market, along every cable and bridge and washing line, until there isn\'t a dark roof left.' },
+    { who: 'hina', m: 'joy', t: 'Look at it! Look at ALL of it! We did that! With our legs!' },
+    { who: 'toma', m: 'happy', t: 'Best view in the city, and it smells of fish. Perfect.' },
+    { t: 'In the shallows something the size of a pillow blows one small, hopeful bubble.', pick: [
+      { t: 'Wave at it', reply: [{ t: 'It waves back. It has to use its whole self to do it.' }] },
+      { t: 'Shout goodnight', reply: [{ t: 'The whole city shouts it back at you, a little out of time.' }] },
+    ] },
+  ] },
 };
 
 // Two short episodes per keeper, unlocked by bond level 2 and 4.

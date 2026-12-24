@@ -17,7 +17,7 @@ export function Keepers() {
   const list = [...KEEPERS].sort((a, b) => (g.keepers[b.id] ? 1 : 0) - (g.keepers[a.id] ? 1 : 0) || b.rarity - a.rarity || (g.keepers[b.id]?.lvl ?? 0) - (g.keepers[a.id]?.lvl ?? 0));
   return (
     <div className="page">
-      <Top title="Keepers" back={() => ui.go({ s: 'home' })} ks={['coins', 'syrup']} />
+      <Top title="Keepers" back={ui.back} ks={['coins', 'syrup']} />
       <div className="wall">{list.map((k) => { const o = g.keepers[k.id]; return <Card key={k.id} id={k.id} rarity={k.rarity} lvl={o?.lvl} shine={o?.shine} dim={!o} extra={o ? undefined : 'Not here yet'} onClick={() => (o ? ui.go({ s: 'keeper', id: k.id }) : ui.toast(`${k.name} is still in the machine`, 'no'))} />; })}</div>
     </div>
   );
@@ -78,7 +78,7 @@ export function Charms() {
   useEffect(() => { const s = stage(); s.hideCast(); s.shot('roster', 1.1); s.gradeTarget.dark = 0.35; s.gradeTarget.blur = 0.5; return () => { s.gradeTarget.dark = 0; s.gradeTarget.blur = 0; }; }, []);
   return (
     <div className="page">
-      <Top title="Charms" back={() => ui.go({ s: 'home' })} ks={['moons']} />
+      <Top title="Charms" back={ui.back} ks={['moons']} />
       <div className="toys">{CHARMS.map((c) => { const o = g.charms[c.id]; const w = KEEPERS.find((x) => g.keepers[x.id]?.charm === c.id); return <article key={c.id} className={o ? '' : 'none'}><Toy id={c.id} size={96} /><div><Stars n={c.rarity} size={14} /><b>{o ? c.name : 'Not found yet'}</b>{o && <><small>Level {o.lvl}{w ? `, with ${w.name}` : ''}</small><p>{charmText(c, o.lvl)}</p><Btn off={o.n < 2 || o.lvl >= 10} onClick={() => { if (g.charmUp(c.id)) { sound.level(); ui.toast(`${c.name} is level ${o.lvl + 1}`); } }}>{o.lvl >= 10 ? 'Top level' : o.n < 2 ? 'Needs a double' : `Fuse a double (${o.n - 1})`}</Btn></>}</div></article>; })}</div>
     </div>
   );

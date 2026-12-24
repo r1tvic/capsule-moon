@@ -4,7 +4,7 @@ import { K } from '../game/keepers';
 import type { Line, Scene } from '../game/types';
 import { useGame } from '../game/store';
 import { music, sound } from '../audio/engine';
-import { Screen, useUi } from './state';
+import { outside, Screen, useUi } from './state';
 import { Btn } from './bits';
 
 export function Story({ scene, then }: { scene: Scene; then: Screen }) {
@@ -20,7 +20,7 @@ export function Story({ scene, then }: { scene: Scene; then: Screen }) {
   const leave = useCallback(() => {
     if (out.current) return;
     out.current = true;
-    void useUi.getState().swipe(() => { stage().hideCast(); useUi.getState().go(then); }).then((ok) => { if (!ok) out.current = false; });
+    void useUi.getState().swipe(async () => { stage().hideCast(); useUi.getState().go(then); if (then.s === 'walk') await outside(); }).then((ok) => { if (!ok) out.current = false; });
   }, [then]);
   useEffect(() => { const s = stage(); s.hideCast(); s.sky.mood(scene.sky ?? 'night'); s.shot(scene.id === 'prologue' ? 'title' : 'story', 0); s.gradeTarget.dark = 0.12; s.gradeTarget.blur = 0.28; if (scene.id !== 'prologue') music('market'); return () => { s.gradeTarget.dark = 0; s.gradeTarget.blur = 0; }; }, [scene]);
   useEffect(() => {
